@@ -2,6 +2,7 @@ import casebookShot from "../assets/projects/shots/casebook.jpg";
 import crownBabiesShot from "../assets/projects/shots/crownbabies.jpg";
 import lawDinnerShot from "../assets/projects/shots/lawdinner.jpg";
 import lexortShot from "../assets/projects/shots/lexort.jpg";
+import linkpulseShot from "../assets/projects/shots/linkpulse.jpg";
 import monocheShot from "../assets/projects/shots/monoche.jpg";
 import nipexShot from "../assets/projects/shots/nipex.jpg";
 import northstarShot from "../assets/projects/shots/northstar.jpg";
@@ -82,6 +83,15 @@ export const EXPERIENCES = [
 ];
 
 export const PROJECTS = [
+  {
+    title: "Linkpulse",
+    image: linkpulseShot,
+    category: "product",
+    description: "A link shortener with built-in click analytics. Redirects return instantly while clicks are logged after the response, feeding server-rendered charts of daily clicks, referrers, countries and devices, with a password-protected dashboard for managing links.",
+    technologies: ["Next.js", "TypeScript", "Server Actions", "Postgres (Neon)", "Tailwind CSS"],
+    link: "https://linkpulse-bay.vercel.app",
+    sourceLink: "https://github.com/nipexhere/linkpulse",
+  },
   {
     title: "Casebook Studio",
     image: casebookShot,
