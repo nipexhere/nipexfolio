@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion as Motion, useReducedMotion } from 'framer-motion';
 import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
 import { PROJECT_CATEGORIES, PROJECTS } from '../constants';
@@ -10,6 +10,41 @@ const FILTERS = [
 ];
 
 const countFor = (value) => PROJECTS.filter((project) => value === 'all' || project.category === value).length;
+
+const PREVIEW_WIDTH = 1280;
+const PREVIEW_HEIGHT = 800;
+
+// Renders the real site at desktop size and scales it down to fit the card.
+function LivePreview({ src, title }) {
+  const frameRef = useRef(null);
+  const [scale, setScale] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / PREVIEW_WIDTH));
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span className={`project-shot project-live${loaded ? ' is-loaded' : ''}`} ref={frameRef}>
+      {scale > 0 && (
+        <iframe
+          aria-hidden="true"
+          height={PREVIEW_HEIGHT}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          src={src}
+          style={{ transform: `scale(${scale})` }}
+          tabIndex={-1}
+          title={`${title} live preview`}
+          width={PREVIEW_WIDTH}
+        />
+      )}
+    </span>
+  );
+}
 
 function ProjectCard({ project, featured }) {
   const reduceMotion = useReducedMotion();
@@ -26,16 +61,30 @@ function ProjectCard({ project, featured }) {
       layout={!reduceMotion}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <a className="project-media" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open the ${title} live site`}>
-        <span className="browser-bar" aria-hidden="true">
-          <span className="browser-dots"><i /><i /><i /></span>
-          <span className="browser-url">{host}</span>
-        </span>
-        <span className="project-shot">
-          <img alt="" decoding="async" height="800" loading="lazy" src={project.image} width="1280" />
-        </span>
-        <span className="project-media-cta" aria-hidden="true">Visit live site <FaArrowUpRightFromSquare /></span>
-      </a>
+      {project.preview ? (
+        <div className="project-media">
+          <span className="browser-bar" aria-hidden="true">
+            <span className="browser-dots"><i /><i /><i /></span>
+            <span className="browser-url">{host}</span>
+            <span className="browser-live">Live</span>
+          </span>
+          <LivePreview src={project.link} title={title} />
+          <a className="project-media-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open the ${title} live site`}>
+            <span className="project-media-cta" aria-hidden="true">Visit live site <FaArrowUpRightFromSquare /></span>
+          </a>
+        </div>
+      ) : (
+        <a className="project-media" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open the ${title} live site`}>
+          <span className="browser-bar" aria-hidden="true">
+            <span className="browser-dots"><i /><i /><i /></span>
+            <span className="browser-url">{host}</span>
+          </span>
+          <span className="project-shot">
+            <img alt="" decoding="async" height="800" loading="lazy" src={project.image} width="1280" />
+          </span>
+          <span className="project-media-cta" aria-hidden="true">Visit live site <FaArrowUpRightFromSquare /></span>
+        </a>
+      )}
 
       <div className="project-body">
         <p className="project-kicker"><span>{number}</span>{PROJECT_CATEGORIES[project.category]}</p>
