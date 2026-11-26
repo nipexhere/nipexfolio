@@ -173,6 +173,7 @@ export const SKILL_GROUPS = [
     description: "Interfaces, experiences, and products for the web.",
     skills: [
       { name: "React", detail: "Building responsive interfaces and product workflows." },
+      { name: "Next.js", detail: "Building server-rendered React apps with the App Router and API routes." },
       { name: "JavaScript", detail: "Bringing application behavior and browser interactions to life." },
       { name: "TypeScript", detail: "Adding stronger types to make application code easier to maintain." },
       { name: "React Native", detail: "Creating cross-platform mobile application interfaces." },
