@@ -156,6 +156,16 @@ img { display: block; max-width: 100%; }
 .project-shot { display: block; overflow: hidden; aspect-ratio: 16 / 10; }
 .project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 900ms var(--ease); }
 .project-media:hover .project-shot img { transform: scale(1.04); }
+.project-live { position: relative; background: linear-gradient(100deg, var(--surface) 30%, var(--surface-raised) 50%, var(--surface) 70%) 0 0 / 200% 100%; animation: live-shimmer 1.6s linear infinite; }
+.project-live.is-loaded { animation: none; background: var(--surface); }
+.project-live iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; pointer-events: none; transform-origin: 0 0; opacity: 0; transition: opacity 400ms ease; }
+.project-live.is-loaded iframe { opacity: 1; }
+.project-media-link { position: absolute; inset: 0; z-index: 1; }
+.project-media:has(.project-media-link:hover) { border-color: var(--orange); transform: translateY(-6px); box-shadow: 0 40px 80px -30px rgba(140, 69, 184, 0.45); }
+.project-media-link:hover .project-media-cta, .project-media-link:focus-visible .project-media-cta { opacity: 1; transform: none; }
+.browser-live { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.browser-live::before { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; content: ""; }
+@keyframes live-shimmer { to { background-position: -200% 0; } }
 .project-media-cta { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; padding: 9px 16px; background: var(--orange); color: var(--background); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: opacity 250ms ease, transform 350ms var(--ease); }
 .project-media:hover .project-media-cta, .project-media:focus-visible .project-media-cta { opacity: 1; transform: none; }
 .project-media-cta svg { font-size: 11px; }
